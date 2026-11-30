@@ -1,47 +1,134 @@
 <!doctype html>
 <html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Suivi VOTE ≥ 2</title>
+<title>Suivi VOTE ≥ 2 — paper trading</title>
+<meta name="description" content="Suivi quotidien du paper trading de la stratégie VOTE ≥ 2 sur le Nasdaq (MNQ).">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1b;--muted:#6b6b66;--line:#e4e3de;--acc:#2f5bd3;--pos:#1a7f45;--neg:#b3261e}
-@media (prefers-color-scheme:dark){:root{--bg:#151514;--card:#1f1f1d;--ink:#ecebe6;--muted:#9a9993;--line:#33332f;--acc:#7da0ff;--pos:#58c88a;--neg:#ff8a80}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
-main{max-width:900px;margin:0 auto;padding:24px 16px 48px}h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 10px}
-.muted{color:var(--muted)}.small{font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
-.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}.kpi b{display:block;font-size:22px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto}
-table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
-.num{white-space:nowrap;font-variant-numeric:tabular-nums}.pos{color:var(--pos)}.neg{color:var(--neg)}
-pre{white-space:pre-wrap;font:12.5px/1.45 ui-monospace,Consolas,monospace;margin:0}
-svg{width:100%;height:auto}.line{fill:none;stroke:var(--acc);stroke-width:2.5}.axis{stroke:var(--line);stroke-dasharray:4 4}.lab{fill:var(--muted);font-size:12px}
-</style></head><body><main>
-<h1>Suivi paper trading — VOTE ≥ 2 (Nasdaq, MNQ)</h1>
-<p class="muted small">Simulation, aucun ordre réel. Mis à jour automatiquement chaque soir — dernière mise à jour : 30/11/2026 17:55.
-Règles : au moins 2 des 4 stratégies (VWAP5, Noise Area, cassure de volatilité, Open-Drive) d'accord → acheteur ou vendeur
-1 MNQ, sinon à plat ; cible +500 $ par jour ; tout fermé à 22h00 Paris.</p>
-<div class="grid">
-<div class="kpi"><span class="muted small">Séances</span><b>0</b></div>
-<div class="kpi"><span class="muted small">Gain cumulé (1 MNQ)</span><b class="">+0 $</b></div>
-<div class="kpi"><span class="muted small">Moyenne / séance</span><b>+0 $</b><span class="muted small">backtest : +24 à +32 $</span></div>
-<div class="kpi"><span class="muted small">Jours gagnants</span><b>0 %</b><span class="muted small">backtest : 39 % ; à plat 0</span></div>
-</div>
-<h2>Gain cumulé (1 MNQ)</h2><div class="card"><p class="muted">La courbe apparaîtra après la première séance journalisée.</p></div>
-<h2>Séances</h2><div class="card"><table><tr><th>Date</th><th>Résultat</th><th>Changements de position (heure NY / Paris)</th></tr>
-<tr><td colspan="3" class="muted">Aucune séance journalisée pour l'instant.</td></tr></table></div>
-<h2>Comptes prop firm simulés</h2><div class="card"><pre>0 séance(s) VOTE &gt;= 2 journalisée(s)
-
-Lucid 25K (1 MNQ, cible +500 $/jour) : phase éval, éval n° 1
-  solde +0 $ | plancher -1000 $ (marge 1000 $) | objectif 1250 $ (reste 1250 $), meilleur jour 0 $
-
-Apex 50K (3 MNQ, cible +1500 $/jour) : phase éval, éval n° 1
-  solde +0 $ | plancher -2000 $ (marge 2000 $) | objectif 3000 $ (reste 3000 $), meilleur jour 0 $
-
-Lucid 50K (3 MNQ, cible +1500 $/jour) : phase éval, éval n° 1
-  solde +0 $ | plancher -2000 $ (marge 2000 $) | objectif 3000 $ (reste 3000 $), meilleur jour 0 $
-</pre></div>
-<h2>Contrôle des règles des plateformes</h2><div class="card"><pre>CONTRÔLE DES RÈGLES — VOTE &gt;= 2 — 0 séance(s) depuis le 2026-11-30
+:root{--font:"Plus Jakarta Sans",system-ui,sans-serif;--h1:clamp(2.5rem,1.4rem + 4vw,4.75rem);--h2:clamp(2rem,1.3rem + 2.2vw,3.1rem);
+--h3:clamp(1.15rem,1.05rem + .4vw,1.4rem);--body:clamp(1.0625rem,1rem + .2vw,1.1875rem);--small:.8125rem;--r:22px;
+--gutter:clamp(20px,4vw,64px);--ease:cubic-bezier(.2,.7,.2,1);--t:220ms;
+--paper:#f6f6f3;--card:#fff;--ink:#121212;--ink-2:#5b5a55;--line:#e6e4de;--brand:#3a5bff;--brand-soft:rgba(58,91,255,.12);
+--up:#14824a;--down:#c2352b}
+@media (prefers-color-scheme:dark){:root{--paper:#121211;--card:#1c1c1a;--ink:#f1f0ec;--ink-2:#a3a29b;--line:#2f2e2a;
+--brand:#7b93ff;--brand-soft:rgba(123,147,255,.16);--up:#4fc985;--down:#ff7a6e}}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:var(--font);font-size:var(--body);line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.04}h1{font-size:var(--h1)}h2{font-size:var(--h2)}h3{font-size:var(--h3);font-weight:700;letter-spacing:-.015em}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--gutter)}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0}
+.logo{font-weight:700;font-size:17px;letter-spacing:-.01em}.logo span{color:var(--brand)}
+.pill{display:flex;gap:4px;padding:5px;border:1px solid var(--line);border-radius:999px;background:var(--card)}
+.pill a{font-size:var(--small);font-weight:500;color:inherit;text-decoration:none;padding:8px 14px;border-radius:999px;transition:background var(--t) var(--ease)}
+.pill a:hover{background:var(--brand-soft)}
+@media (max-width:760px){.pill{display:none}}
+.hero{padding:clamp(28px,6vw,72px) 0 clamp(24px,4vw,48px)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:var(--small);font-weight:600;color:var(--ink-2);margin-bottom:18px}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--brand);box-shadow:0 0 0 4px var(--brand-soft)}
+.hero h1 em{font-style:normal;color:var(--brand)}
+.lead{color:var(--ink-2);max-width:60ch;margin-top:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:clamp(28px,4vw,44px)}
+@media (max-width:900px){.kpis{grid-template-columns:repeat(2,1fr)}}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px}
+.kpi span{display:block;font-size:var(--small);color:var(--ink-2);font-weight:500}
+.kpi b{display:block;font-size:clamp(1.7rem,1.3rem + 1.4vw,2.4rem);font-weight:800;letter-spacing:-.03em;margin-top:6px;font-variant-numeric:tabular-nums}
+.kpi small{display:block;font-size:var(--small);color:var(--ink-2);margin-top:4px}
+.up{color:var(--up)}.down{color:var(--down)}
+section{padding:clamp(36px,6vw,72px) 0;border-top:1px solid var(--line)}
+section>header{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:24px}
+section>header p{color:var(--ink-2);max-width:52ch}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:clamp(16px,2.5vw,28px)}
+svg{width:100%;height:auto;display:block}.zero{stroke:var(--line);stroke-width:2;stroke-dasharray:6 6}
+.area{fill:var(--brand-soft)}.line{fill:none;stroke:var(--brand);stroke-width:3;stroke-linejoin:round}
+circle{fill:var(--card);stroke:var(--brand);stroke-width:2.5}
+.axis{display:flex;justify-content:space-between;font-size:var(--small);color:var(--ink-2);margin-top:10px}
+.empty{padding:28px 4px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.session{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;transition:transform var(--t) var(--ease)}
+.session:hover{transform:translateY(-2px)}
+.session header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}
+.res{font-weight:800;font-size:1.25rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.session.up .res{color:var(--up)}.session.down .res{color:var(--down)}.session.flat .res{color:var(--ink-2)}
+.steps{list-style:none;display:grid;gap:8px}
+.steps li{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:10px;font-size:.95rem}
+.steps .t{color:var(--ink-2);font-variant-numeric:tabular-nums}.steps .p{color:var(--ink-2);font-variant-numeric:tabular-nums;font-size:.9rem}
+.steps .k{font-weight:600}.steps .k::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px;background:var(--ink-2)}
+.steps .buy .k::before{background:var(--up)}.steps .sell .k::before{background:var(--down)}
+.muted{color:var(--ink-2)}
+.acct{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.acct header{display:flex;justify-content:space-between;align-items:start;gap:10px}
+.acct header p{font-size:var(--small);margin-top:4px}
+.badge{font-size:var(--small);font-weight:600;padding:6px 12px;border-radius:999px;background:var(--brand-soft);color:var(--brand);white-space:nowrap}
+.bal{font-size:clamp(2rem,1.6rem + 1.4vw,2.7rem);font-weight:800;letter-spacing:-.03em;margin:18px 0 12px;font-variant-numeric:tabular-nums}
+.gauge{position:relative;height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.gauge .fill{position:absolute;inset:0 auto 0 0;background:var(--brand);border-radius:999px;transition:width 300ms var(--ease)}
+.gauge .zero{position:absolute;top:-2px;bottom:-2px;width:2px;background:var(--ink-2);z-index:1}
+.gl{display:flex;justify-content:space-between;font-size:var(--small);color:var(--ink-2);margin-top:8px}
+dl{display:grid;gap:8px;margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
+dl div{display:flex;justify-content:space-between;gap:12px;font-size:.95rem}dt{color:var(--ink-2)}dd{font-weight:600;font-variant-numeric:tabular-nums}
+.ok b{color:var(--up)}.warn b{color:var(--down)}
+.checks{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px;margin:18px 0}
+.checks li{padding:12px 14px;border:1px solid var(--line);border-radius:14px;font-size:.95rem}
+.checks li::before{content:"✓";color:var(--up);font-weight:800;margin-right:8px}
+details summary{cursor:pointer;font-weight:600;color:var(--brand);font-size:.95rem}
+pre{white-space:pre-wrap;font:12.5px/1.5 ui-monospace,Consolas,monospace;margin-top:14px;color:var(--ink-2)}
+.bt{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}@media (max-width:900px){.bt{grid-template-columns:repeat(2,1fr)}}
+footer{padding:36px 0 56px;color:var(--ink-2);font-size:var(--small);border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<div class="wrap">
+<nav class="nav"><div class="logo">Quant<span>.</span> suivi</div>
+<div class="pill"><a href="#courbe">Courbe</a><a href="#seances">Séances</a><a href="#comptes">Comptes prop</a><a href="#regles">Règles</a></div></nav>
+<header class="hero">
+<p class="eyebrow"><span class="dot"></span>Paper trading · mis à jour le 30 nov. à 18h06</p>
+<h1>Le VOTE ≥ 2,<br><em>séance par séance.</em></h1>
+<p class="lead">Quatre stratégies suivent le déséquilibre de la journée sur le Nasdaq. Quand au moins deux sont d'accord,
+on prend la position avec 1 micro-contrat ; sinon on reste à plat. Cible de +500 $ par jour, tout est fermé à 22h00.
+Simulation : aucun ordre réel.</p>
+<div class="kpis">
+<div class="kpi"><span>Gain cumulé · 1 MNQ</span><b class="">0 $</b><small>depuis le 30 nov.</small></div>
+<div class="kpi"><span>Moyenne par séance</span><b>—</b><small>backtest : +24 à +32 $</small></div>
+<div class="kpi"><span>Jours gagnants</span><b>—</b><small>backtest : 39 %</small></div>
+<div class="kpi"><span>Séances suivies</span><b>0</b><small>dont 0 sans trade</small></div>
+</div></header>
+<section id="courbe"><header><h2>Courbe des gains</h2><p>Gain cumulé à 1 MNQ, frais compris, recalculé chaque soir sur les données de la séance.</p></header>
+<div class="card"><div class="empty"><p class="lead">La courbe apparaîtra après la première séance journalisée, chaque soir vers 22h30.</p></div></div></section>
+<section id="seances"><header><h2>Séances</h2><p>Chaque changement de position, à l'heure de Paris, avec le prix d'entrée approximatif.</p></header>
+<div class="grid"><div class="empty"><p class="lead">Aucune séance journalisée pour l'instant.</p></div></div></section>
+<section id="comptes"><header><h2>Comptes prop simulés</h2><p>Les résultats de la stratégie rejoués avec les règles de chaque prop firm.</p></header>
+<div class="grid"><article class="acct"><header><div><h3>Lucid 25K</h3>
+<p class="muted">1 MNQ · cible 500 $ / jour</p></div><span class="badge">Évaluation n° 1</span></header>
+<p class="bal">0 $</p>
+<div class="gauge" role="img" aria-label="Solde entre le plancher et l'objectif"><span class="zero" style="left:44.4%"></span>
+<span class="fill" style="width:44.4%"></span></div>
+<div class="gl"><span>Plancher −1 000 $</span><span>Objectif +1 250 $</span></div>
+<dl><div><dt>Reste à faire</dt><dd>1 250 $</dd></div><div><dt>Marge avant le plancher</dt><dd>1 000 $</dd></div><div><dt>Meilleur jour</dt><dd>0 $</dd></div></dl></article>
+<article class="acct"><header><div><h3>Apex 50K</h3>
+<p class="muted">3 MNQ · cible 1500 $ / jour</p></div><span class="badge">Évaluation n° 1</span></header>
+<p class="bal">0 $</p>
+<div class="gauge" role="img" aria-label="Solde entre le plancher et l'objectif"><span class="zero" style="left:40.0%"></span>
+<span class="fill" style="width:40.0%"></span></div>
+<div class="gl"><span>Plancher −2 000 $</span><span>Objectif +3 000 $</span></div>
+<dl><div><dt>Reste à faire</dt><dd>3 000 $</dd></div><div><dt>Marge avant le plancher</dt><dd>2 000 $</dd></div><div><dt>Meilleur jour</dt><dd>0 $</dd></div></dl></article>
+<article class="acct"><header><div><h3>Lucid 50K</h3>
+<p class="muted">3 MNQ · cible 1500 $ / jour</p></div><span class="badge">Évaluation n° 1</span></header>
+<p class="bal">0 $</p>
+<div class="gauge" role="img" aria-label="Solde entre le plancher et l'objectif"><span class="zero" style="left:40.0%"></span>
+<span class="fill" style="width:40.0%"></span></div>
+<div class="gl"><span>Plancher −2 000 $</span><span>Objectif +3 000 $</span></div>
+<dl><div><dt>Reste à faire</dt><dd>3 000 $</dd></div><div><dt>Marge avant le plancher</dt><dd>2 000 $</dd></div><div><dt>Meilleur jour</dt><dd>0 $</dd></div></dl></article></div></section>
+<section id="regles"><header><h2>Règles des plateformes</h2><p>Chaque séance est vérifiée contre les règles de Lucid, Apex et Topstep.</p></header>
+<div class="card"><p class='ok'><b>Aucune infraction</b> aux règles de Lucid, Apex et Topstep pour l’instant.</p><ul class='checks'><li>Fermeture avant l'heure limite (16h00 ≤ 16h10 / 16h45 / 16h59 NY)</li><li>Contrats sous le maximum</li><li>Perte journalière sous la limite</li><li>Pas de trade de moins de 5 secondes</li><li>Fenêtre Fed 13h55-14h05 (Topstep)</li><li>Inactivité (Lucid : 30 jours)</li></ul><details><summary>Voir le détail du contrôle</summary><pre>CONTRÔLE DES RÈGLES — VOTE &gt;= 2 — 0 séance(s) depuis le 2026-11-30
   (aucune séance journalisée pour l&#x27;instant)
-</pre></div>
-<p class="muted small">Backtest 2021-2026 (vrai future NQ) : Sharpe 1,97 (2021-23) / 1,66 (2024-26), ~+6 000 à 8 000 $ par an à 1 MNQ,
-pire baisse −2 922 $. Une semaine ne prouve rien statistiquement : il faut plusieurs mois de suivi.
-Rien ici n'est un conseil d'investissement.</p>
-</main></body></html>
+</pre></details></div></section>
+<section id="backtest"><header><h2>Le repère : le backtest</h2><p>Vrai future NQ, 2021-2026, frais compris. Une semaine ne prouve rien : il faut plusieurs mois de suivi.</p></header>
+<div class="bt">
+<div class="kpi"><span>Sharpe 2021-23 / 2024-26</span><b>1,97 / 1,66</b></div>
+<div class="kpi"><span>Gain par an · 1 MNQ</span><b>≈ 7 000 $</b></div>
+<div class="kpi"><span>Pire baisse</span><b class="down">−2 922 $</b></div>
+<div class="kpi"><span>Années positives</span><b>6 / 6</b></div>
+</div></section>
+</div>
+<footer><div class="wrap">Projet personnel de recherche. Résultats simulés, qui ne garantissent rien pour l'avenir.
+Rien ici n'est un conseil d'investissement.</div></footer>
+</body></html>
