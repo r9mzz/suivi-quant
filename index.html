@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Suivi VOTE ≥ 2</title>
+<style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1d1b;--muted:#6b6b66;--line:#e4e3de;--acc:#2f5bd3;--pos:#1a7f45;--neg:#b3261e}
+@media (prefers-color-scheme:dark){:root{--bg:#151514;--card:#1f1f1d;--ink:#ecebe6;--muted:#9a9993;--line:#33332f;--acc:#7da0ff;--pos:#58c88a;--neg:#ff8a80}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:900px;margin:0 auto;padding:24px 16px 48px}h1{font-size:24px;margin:0 0 4px}h2{font-size:17px;margin:28px 0 10px}
+.muted{color:var(--muted)}.small{font-size:13px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px}.kpi b{display:block;font-size:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px;overflow-x:auto}
+table{width:100%;border-collapse:collapse}td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+.num{white-space:nowrap;font-variant-numeric:tabular-nums}.pos{color:var(--pos)}.neg{color:var(--neg)}
+pre{white-space:pre-wrap;font:12.5px/1.45 ui-monospace,Consolas,monospace;margin:0}
+svg{width:100%;height:auto}.line{fill:none;stroke:var(--acc);stroke-width:2.5}.axis{stroke:var(--line);stroke-dasharray:4 4}.lab{fill:var(--muted);font-size:12px}
+</style></head><body><main>
+<h1>Suivi paper trading — VOTE ≥ 2 (Nasdaq, MNQ)</h1>
+<p class="muted small">Simulation, aucun ordre réel. Mis à jour automatiquement chaque soir — dernière mise à jour : 30/11/2026 17:55.
+Règles : au moins 2 des 4 stratégies (VWAP5, Noise Area, cassure de volatilité, Open-Drive) d'accord → acheteur ou vendeur
+1 MNQ, sinon à plat ; cible +500 $ par jour ; tout fermé à 22h00 Paris.</p>
+<div class="grid">
+<div class="kpi"><span class="muted small">Séances</span><b>0</b></div>
+<div class="kpi"><span class="muted small">Gain cumulé (1 MNQ)</span><b class="">+0 $</b></div>
+<div class="kpi"><span class="muted small">Moyenne / séance</span><b>+0 $</b><span class="muted small">backtest : +24 à +32 $</span></div>
+<div class="kpi"><span class="muted small">Jours gagnants</span><b>0 %</b><span class="muted small">backtest : 39 % ; à plat 0</span></div>
+</div>
+<h2>Gain cumulé (1 MNQ)</h2><div class="card"><p class="muted">La courbe apparaîtra après la première séance journalisée.</p></div>
+<h2>Séances</h2><div class="card"><table><tr><th>Date</th><th>Résultat</th><th>Changements de position (heure NY / Paris)</th></tr>
+<tr><td colspan="3" class="muted">Aucune séance journalisée pour l'instant.</td></tr></table></div>
+<h2>Comptes prop firm simulés</h2><div class="card"><pre>0 séance(s) VOTE &gt;= 2 journalisée(s)
+
+Lucid 25K (1 MNQ, cible +500 $/jour) : phase éval, éval n° 1
+  solde +0 $ | plancher -1000 $ (marge 1000 $) | objectif 1250 $ (reste 1250 $), meilleur jour 0 $
+
+Apex 50K (3 MNQ, cible +1500 $/jour) : phase éval, éval n° 1
+  solde +0 $ | plancher -2000 $ (marge 2000 $) | objectif 3000 $ (reste 3000 $), meilleur jour 0 $
+
+Lucid 50K (3 MNQ, cible +1500 $/jour) : phase éval, éval n° 1
+  solde +0 $ | plancher -2000 $ (marge 2000 $) | objectif 3000 $ (reste 3000 $), meilleur jour 0 $
+</pre></div>
+<h2>Contrôle des règles des plateformes</h2><div class="card"><pre>CONTRÔLE DES RÈGLES — VOTE &gt;= 2 — 0 séance(s) depuis le 2026-11-30
+  (aucune séance journalisée pour l&#x27;instant)
+</pre></div>
+<p class="muted small">Backtest 2021-2026 (vrai future NQ) : Sharpe 1,97 (2021-23) / 1,66 (2024-26), ~+6 000 à 8 000 $ par an à 1 MNQ,
+pire baisse −2 922 $. Une semaine ne prouve rien statistiquement : il faut plusieurs mois de suivi.
+Rien ici n'est un conseil d'investissement.</p>
+</main></body></html>
