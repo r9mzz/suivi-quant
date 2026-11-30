@@ -49,6 +49,13 @@ circle{fill:var(--card);stroke:var(--brand);stroke-width:2.5}
 .session header{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:14px}
 .res{font-weight:800;font-size:1.25rem;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .session.up .res{color:var(--up)}.session.down .res{color:var(--down)}.session.flat .res{color:var(--ink-2)}
+.trades{list-style:none;display:grid;gap:10px}
+.trades li{display:grid;grid-template-columns:1fr auto;gap:2px 12px;align-items:baseline;font-size:.95rem}
+.trades .k{font-weight:600}.trades .x{grid-column:1;color:var(--ink-2);font-size:.9rem}
+.trades .tr-res{grid-column:2;grid-row:1 / span 2;align-self:center;font-weight:700;font-variant-numeric:tabular-nums}
+.trades .k::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:8px;vertical-align:1px}
+.trades .buy .k::before{background:var(--up)}.trades .sell .k::before{background:var(--down)}
+.small{font-size:var(--small);margin-top:10px}
 .steps{list-style:none;display:grid;gap:8px}
 .steps li{display:grid;grid-template-columns:58px 1fr auto;align-items:center;gap:10px;font-size:.95rem}
 .steps .t{color:var(--ink-2);font-variant-numeric:tabular-nums}.steps .p{color:var(--ink-2);font-variant-numeric:tabular-nums;font-size:.9rem}
@@ -78,9 +85,9 @@ footer{padding:36px 0 56px;color:var(--ink-2);font-size:var(--small);border-top:
 </style></head><body>
 <div class="wrap">
 <nav class="nav"><div class="logo">Quant<span>.</span> suivi</div>
-<div class="pill"><a href="#courbe">Courbe</a><a href="#seances">Séances</a><a href="#comptes">Comptes prop</a><a href="#regles">Règles</a></div></nav>
+<div class="pill"><a href="#courbe">Courbe</a><a href="#seances">Séances</a><a href="#comptes">Comptes prop</a></div></nav>
 <header class="hero">
-<p class="eyebrow"><span class="dot"></span>Paper trading · mis à jour le 30 nov. à 18h06</p>
+<p class="eyebrow"><span class="dot"></span>Paper trading · mis à jour le 30 nov. à 18h13</p>
 <h1>Le VOTE ≥ 2,<br><em>séance par séance.</em></h1>
 <p class="lead">Quatre stratégies suivent le déséquilibre de la journée sur le Nasdaq. Quand au moins deux sont d'accord,
 on prend la position avec 1 micro-contrat ; sinon on reste à plat. Cible de +500 $ par jour, tout est fermé à 22h00.
@@ -117,17 +124,6 @@ Simulation : aucun ordre réel.</p>
 <span class="fill" style="width:40.0%"></span></div>
 <div class="gl"><span>Plancher −2 000 $</span><span>Objectif +3 000 $</span></div>
 <dl><div><dt>Reste à faire</dt><dd>3 000 $</dd></div><div><dt>Marge avant le plancher</dt><dd>2 000 $</dd></div><div><dt>Meilleur jour</dt><dd>0 $</dd></div></dl></article></div></section>
-<section id="regles"><header><h2>Règles des plateformes</h2><p>Chaque séance est vérifiée contre les règles de Lucid, Apex et Topstep.</p></header>
-<div class="card"><p class='ok'><b>Aucune infraction</b> aux règles de Lucid, Apex et Topstep pour l’instant.</p><ul class='checks'><li>Fermeture avant l'heure limite (16h00 ≤ 16h10 / 16h45 / 16h59 NY)</li><li>Contrats sous le maximum</li><li>Perte journalière sous la limite</li><li>Pas de trade de moins de 5 secondes</li><li>Fenêtre Fed 13h55-14h05 (Topstep)</li><li>Inactivité (Lucid : 30 jours)</li></ul><details><summary>Voir le détail du contrôle</summary><pre>CONTRÔLE DES RÈGLES — VOTE &gt;= 2 — 0 séance(s) depuis le 2026-11-30
-  (aucune séance journalisée pour l&#x27;instant)
-</pre></details></div></section>
-<section id="backtest"><header><h2>Le repère : le backtest</h2><p>Vrai future NQ, 2021-2026, frais compris. Une semaine ne prouve rien : il faut plusieurs mois de suivi.</p></header>
-<div class="bt">
-<div class="kpi"><span>Sharpe 2021-23 / 2024-26</span><b>1,97 / 1,66</b></div>
-<div class="kpi"><span>Gain par an · 1 MNQ</span><b>≈ 7 000 $</b></div>
-<div class="kpi"><span>Pire baisse</span><b class="down">−2 922 $</b></div>
-<div class="kpi"><span>Années positives</span><b>6 / 6</b></div>
-</div></section>
 </div>
 <footer><div class="wrap">Projet personnel de recherche. Résultats simulés, qui ne garantissent rien pour l'avenir.
 Rien ici n'est un conseil d'investissement.</div></footer>
