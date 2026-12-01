@@ -87,43 +87,44 @@ footer{padding:36px 0 56px;color:var(--ink-2);font-size:var(--small);border-top:
 <nav class="nav"><div class="logo">Quant<span>.</span> suivi</div>
 <div class="pill"><a href="#courbe">Courbe</a><a href="#seances">Séances</a><a href="#comptes">Comptes prop</a></div></nav>
 <header class="hero">
-<p class="eyebrow"><span class="dot"></span>Paper trading · mis à jour le 30 nov. à 22h30</p>
+<p class="eyebrow"><span class="dot"></span>Paper trading · mis à jour le 1 déc. à 22h30</p>
 <h1>Le VOTE ≥ 2,<br><em>séance par séance.</em></h1>
 <p class="lead">Quatre stratégies suivent le déséquilibre de la journée sur le Nasdaq. Quand au moins deux sont d'accord,
 on prend la position avec 1 micro-contrat ; sinon on reste à plat. Cible de +500 $ par jour, tout est fermé à 22h00.
 Simulation : aucun ordre réel.</p>
 <div class="kpis">
-<div class="kpi"><span>Gain cumulé · 1 MNQ</span><b class="">0 $</b><small>depuis le 30 nov.</small></div>
-<div class="kpi"><span>Moyenne par séance</span><b>0 $</b><small>backtest : +24 à +32 $</small></div>
+<div class="kpi"><span>Gain cumulé · 1 MNQ</span><b class="down">−513 $</b><small>depuis le 30 nov.</small></div>
+<div class="kpi"><span>Moyenne par séance</span><b>−256 $</b><small>backtest : +24 à +32 $</small></div>
 <div class="kpi"><span>Jours gagnants</span><b>0 %</b><small>backtest : 39 %</small></div>
-<div class="kpi"><span>Séances suivies</span><b>1</b><small>dont 1 sans trade</small></div>
+<div class="kpi"><span>Séances suivies</span><b>2</b><small>dont 1 sans trade</small></div>
 </div></header>
 <section id="courbe"><header><h2>Courbe des gains</h2><p>Gain cumulé à 1 MNQ, frais compris, recalculé chaque soir sur les données de la séance.</p></header>
-<div class="card"><svg viewBox="0 0 900 280" role="img" aria-label="Gain cumulé, dernier point 0 $"><line x1="0" y1="256.0" x2="900" y2="256.0" class="zero"/><polygon points="8.0,256.0 8.0,256.0 892.0,256.0 892.0,256.0" class="area"/><polyline points="8.0,256.0 892.0,256.0" class="line"/><circle cx="892.0" cy="256.0" r="4"><title>lun. 30 nov. : 0 $</title></circle></svg><div class="axis"><span>Départ · 0 $</span><span>Dernière séance · <b>0 $</b></span></div></div></section>
+<div class="card"><svg viewBox="0 0 900 280" role="img" aria-label="Gain cumulé, dernier point −513 $"><line x1="0" y1="24.0" x2="900" y2="24.0" class="zero"/><polygon points="8.0,24.0 8.0,24.0 450.0,24.0 892.0,256.0 892.0,24.0" class="area"/><polyline points="8.0,24.0 450.0,24.0 892.0,256.0" class="line"/><circle cx="450.0" cy="24.0" r="4"><title>lun. 30 nov. : 0 $</title></circle><circle cx="892.0" cy="256.0" r="4"><title>mar. 1 déc. : −513 $</title></circle></svg><div class="axis"><span>Départ · 0 $</span><span>Dernière séance · <b>−513 $</b></span></div></div></section>
 <section id="seances"><header><h2>Séances</h2><p>Chaque trade de la journée : entrée, sortie et résultat, à l'heure de Paris. Le montant en haut de la carte est le résultat exact de la séance ; celui de chaque trade est approximatif (≈).</p></header>
-<div class="grid"><article class="session flat"><header><h3>lun. 30 nov.</h3><span class="res">0 $</span></header><p class="muted">Aucun trade : les stratégies ne se sont pas mises d'accord.</p></article></div></section>
+<div class="grid"><article class="session flat"><header><h3>lun. 30 nov.</h3><span class="res">0 $</span></header><p class="muted">Aucun trade : les stratégies ne se sont pas mises d'accord.</p></article>
+<article class="session down"><header><h3>mar. 1 déc.</h3><span class="res">−513 $</span></header><ol class='trades'><li class="buy"><span class="k">Achat à 16h00 (27 412)</span><span class="x">→ sortie à 16h15 (27 178)</span><span class="tr-res down">≈ −472 $</span></li><li class="buy"><span class="k">Achat à 17h30 (27 462)</span><span class="x">→ sortie à 18h00 (27 442)</span><span class="tr-res down">≈ −43 $</span></li></ol><p class="muted small">2 trades dans la journée</p></article></div></section>
 <section id="comptes"><header><h2>Comptes prop simulés</h2><p>Les résultats de la stratégie rejoués avec les règles de chaque prop firm.</p></header>
 <div class="grid"><article class="acct"><header><div><h3>Lucid 25K</h3>
 <p class="muted">1 MNQ · cible 500 $ / jour</p></div><span class="badge">Évaluation n° 1</span></header>
-<p class="bal">0 $</p>
+<p class="bal">−513 $</p>
 <div class="gauge" role="img" aria-label="Solde entre le plancher et l'objectif"><span class="zero" style="left:44.4%"></span>
-<span class="fill" style="width:44.4%"></span></div>
+<span class="fill" style="width:21.6%"></span></div>
 <div class="gl"><span>Plancher −1 000 $</span><span>Objectif +1 250 $</span></div>
-<dl><div><dt>Reste à faire</dt><dd>1 250 $</dd></div><div><dt>Marge avant le plancher</dt><dd>1 000 $</dd></div><div><dt>Meilleur jour</dt><dd>0 $</dd></div></dl></article>
+<dl><div><dt>Reste à faire</dt><dd>1 763 $</dd></div><div><dt>Marge avant le plancher</dt><dd>487 $</dd></div><div><dt>Meilleur jour</dt><dd>0 $</dd></div></dl></article>
 <article class="acct"><header><div><h3>Apex 50K</h3>
 <p class="muted">3 MNQ · cible 1500 $ / jour</p></div><span class="badge">Évaluation n° 1</span></header>
-<p class="bal">0 $</p>
+<p class="bal">−1 000 $</p>
 <div class="gauge" role="img" aria-label="Solde entre le plancher et l'objectif"><span class="zero" style="left:40.0%"></span>
-<span class="fill" style="width:40.0%"></span></div>
+<span class="fill" style="width:20.0%"></span></div>
 <div class="gl"><span>Plancher −2 000 $</span><span>Objectif +3 000 $</span></div>
-<dl><div><dt>Reste à faire</dt><dd>3 000 $</dd></div><div><dt>Marge avant le plancher</dt><dd>2 000 $</dd></div><div><dt>Meilleur jour</dt><dd>0 $</dd></div></dl></article>
+<dl><div><dt>Reste à faire</dt><dd>4 000 $</dd></div><div><dt>Marge avant le plancher</dt><dd>1 000 $</dd></div><div><dt>Meilleur jour</dt><dd>0 $</dd></div></dl></article>
 <article class="acct"><header><div><h3>Lucid 50K</h3>
 <p class="muted">3 MNQ · cible 1500 $ / jour</p></div><span class="badge">Évaluation n° 1</span></header>
-<p class="bal">0 $</p>
+<p class="bal">−1 539 $</p>
 <div class="gauge" role="img" aria-label="Solde entre le plancher et l'objectif"><span class="zero" style="left:40.0%"></span>
-<span class="fill" style="width:40.0%"></span></div>
+<span class="fill" style="width:9.2%"></span></div>
 <div class="gl"><span>Plancher −2 000 $</span><span>Objectif +3 000 $</span></div>
-<dl><div><dt>Reste à faire</dt><dd>3 000 $</dd></div><div><dt>Marge avant le plancher</dt><dd>2 000 $</dd></div><div><dt>Meilleur jour</dt><dd>0 $</dd></div></dl></article></div></section>
+<dl><div><dt>Reste à faire</dt><dd>4 539 $</dd></div><div><dt>Marge avant le plancher</dt><dd>461 $</dd></div><div><dt>Meilleur jour</dt><dd>0 $</dd></div></dl></article></div></section>
 </div>
 <footer><div class="wrap">Projet personnel de recherche. Résultats simulés, qui ne garantissent rien pour l'avenir.
 Rien ici n'est un conseil d'investissement.</div></footer>
